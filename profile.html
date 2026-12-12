@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile — MusicWave</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+  <main class="auth-page">
+    <div class="auth-card" style="max-width:520px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+        <div class="brand" style="padding:0;">
+          <div class="brand-icon">MW</div>
+          <span class="brand-name">Profile</span>
+        </div>
+        <a href="index.html" class="btn btn-glass">← Home</a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:16px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--border-glass);">
+        <div id="avatarCircle" style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--neon-green));display:grid;place-items:center;font-size:1.4rem;font-weight:800;">G</div>
+        <div>
+          <h2 id="profileName">Guest Listener</h2>
+          <p id="profileEmail" style="color:var(--text-secondary);font-size:0.9rem;">Not signed in</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;text-align:center;">
+        <div class="playlist-card" style="margin:0;padding:14px;">
+          <div id="statFavs" style="font-size:1.5rem;font-weight:800;color:var(--neon-green-bright);">0</div>
+          <div style="font-size:0.8rem;color:var(--text-secondary);">Favorites</div>
+        </div>
+        <div class="playlist-card" style="margin:0;padding:14px;">
+          <div id="statPlaylists" style="font-size:1.5rem;font-weight:800;color:var(--purple);">0</div>
+          <div style="font-size:0.8rem;color:var(--text-secondary);">Playlists</div>
+        </div>
+        <div class="playlist-card" style="margin:0;padding:14px;">
+          <div id="statRecent" style="font-size:1.5rem;font-weight:800;color:#38bdf8;">0</div>
+          <div style="font-size:0.8rem;color:var(--text-secondary);">Played</div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:12px;font-size:1rem;">Preferences</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);cursor:pointer;">
+          <span>Autoplay Next Track</span>
+          <input type="checkbox" id="prefAutoplay" />
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);cursor:pointer;">
+          <span>High Quality Audio</span>
+          <input type="checkbox" id="prefHQ" />
+        </label>
+      </div>
+
+      <div id="profileAuthButtons" style="display:flex;gap:12px;"></div>
+    </div>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('mw_current_user') || 'null');
+    const favs = JSON.parse(localStorage.getItem('mw_favorites') || '[]');
+    const playlists = JSON.parse(localStorage.getItem('mw_playlists') || '[]');
+    const recent = JSON.parse(localStorage.getItem('mw_recent') || '[]');
+    const prefs = JSON.parse(localStorage.getItem('mw_prefs') || '{"autoplay":true,"hq":true}');
+
+    document.getElementById('statFavs').textContent = favs.length;
+    document.getElementById('statPlaylists').textContent = playlists.length;
+    document.getElementById('statRecent').textContent = recent.length;
+
+    const autoEl = document.getElementById('prefAutoplay');
+    const hqEl = document.getElementById('prefHQ');
+    autoEl.checked = prefs.autoplay !== false;
+    hqEl.checked = prefs.hq !== false;
+
+    const savePrefs = () => {
+      localStorage.setItem('mw_prefs', JSON.stringify({ autoplay: autoEl.checked, hq: hqEl.checked }));
+    };
+    autoEl.addEventListener('change', savePrefs);
+    hqEl.addEventListener('change', savePrefs);
+
+    const btnWrap = document.getElementById('profileAuthButtons');
+    if (user) {
+      document.getElementById('profileName').textContent = user.name;
+      document.getElementById('profileEmail').textContent = user.email;
+      document.getElementById('avatarCircle').textContent = user.name.charAt(0).toUpperCase();
+      const logoutBtn = document.createElement('button');
+      logoutBtn.className = 'btn btn-glass';
+      logoutBtn.style.width = '100%';
+      logoutBtn.style.justifyContent = 'center';
+      logoutBtn.textContent = 'Log Out';
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('mw_current_user');
+        window.location.href = 'login.html';
+      });
+      btnWrap.appendChild(logoutBtn);
+    } else {
+      btnWrap.innerHTML = '<a href="login.html" class="btn btn-glass" style="flex:1;justify-content:center;">Login</a><a href="signup.html" class="btn btn-primary" style="flex:1;justify-content:center;">Sign Up</a>';
+    }
+  </script>
+</body>
+</html>

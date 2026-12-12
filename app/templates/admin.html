@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>Admin Dashboard — MusicWave</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+  <main class="main-content" style="margin-left:0;max-width:1100px;margin:0 auto;">
+    <header class="topbar">
+      <div class="brand" style="padding:0;">
+        <div class="brand-icon">MW</div>
+        <span class="brand-name">MusicWave Admin</span>
+      </div>
+      <div class="user-actions">
+        <a href="/" class="btn btn-glass">← Back to App</a>
+      </div>
+    </header>
+
+    <div id="adminStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px;"></div>
+
+    <div class="playlist-card">
+      <h2 style="margin-bottom:14px;">Upload New Song</h2>
+      <form id="addSongForm" enctype="multipart/form-data" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+        <input type="text" name="title" placeholder="Song Title" required style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:#fff;" />
+        <input type="text" name="artist" placeholder="Artist Name" required style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:#fff;" />
+        <input type="text" name="category" placeholder="Category (e.g. Trending Songs)" value="Trending Songs" style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:#fff;" />
+        <input type="text" name="language" placeholder="Language" value="English" style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:#fff;" />
+        <input type="text" name="genre" placeholder="Genre" value="Pop" style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:#fff;" />
+        <label style="font-size:0.82rem;color:var(--text-secondary);">Audio (.mp3/.wav): <input type="file" name="audio" accept="audio/*" required /></label>
+        <label style="font-size:0.82rem;color:var(--text-secondary);">Cover Image: <input type="file" name="cover" accept="image/*" /></label>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;">Upload Song</button>
+      </form>
+    </div>
+
+    <div class="playlist-card">
+      <h2 style="margin-bottom:14px;">Manage Songs</h2>
+      <div id="adminSongsList"></div>
+    </div>
+  </main>
+
+  <script>
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+    async function loadAdminData() {
+      const [statsRes, songsRes] = await Promise.all([
+        fetch('/api/admin/stats'),
+        fetch('/api/songs')
+      ]);
+      if (statsRes.ok) {
+        const s = await statsRes.json();
+        document.getElementById('adminStats').innerHTML = Object.entries(s).map(([k, v]) => `
+          <div class="playlist-card" style="margin:0;text-align:center;">
+            <div style="font-size:1.6rem;font-weight:800;color:var(--neon-green-bright);">${v}</div>
+            <div style="text-transform:capitalize;color:var(--text-secondary);font-size:0.85rem;">${k}</div>
+          </div>
+        `).join('');
+      }
+      if (songsRes.ok) {
+        const data = await songsRes.json();
+        document.getElementById('adminSongsList').innerHTML = data.songs.map(song => `
+          <div class="playlist-song-row">
+            <span><strong>${song.title}</strong> — ${song.artist} <small style="color:var(--text-muted);">(${song.category})</small></span>
+            <button class="btn btn-glass" onclick="deleteSong(${song.id})">Delete</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.getElementById('addSongForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const res = await fetch('/api/admin/songs', {
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrfToken },
+        body: fd
+      });
+      if (res.ok) {
+        e.target.reset();
+        loadAdminData();
+      } else {
+        const err = await res.json();
+        alert(err.error || 'Upload failed');
+      }
+    });
+
+    window.deleteSong = async (id) => {
+      const res = await fetch(`/api/admin/songs/${id}`, {
+        method: 'DELETE',
+        headers: { 'X-CSRFToken': csrfToken }
+      });
+      if (res.ok) loadAdminData();
+    };
+
+    loadAdminData();
+  </script>
+</body>
+</html>

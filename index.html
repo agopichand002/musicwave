@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusicWave — Feel Every Beat</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">MW</div>
+        <span class="brand-name">MusicWave</span>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Discover</div>
+        <button class="nav-btn active" data-view="home">🏠 Home</button>
+        <button class="nav-btn" data-view="explore">🧭 Explore</button>
+        <button class="nav-btn" data-view="search">🔍 Search</button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Your Library</div>
+        <button class="nav-btn" data-view="playlists">🎶 Playlists</button>
+        <button class="nav-btn" data-view="favorites">💚 Favorites</button>
+        <button class="nav-btn" data-view="recent">🕒 Recently Played</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="nav-btn">👤 Profile</a>
+        <a href="login.html" class="nav-btn" id="sidebarAuthLink">🔐 Login / Signup</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearchInput" placeholder="Search songs, artists, or categories..." />
+        </div>
+        <div class="user-actions" id="userActions">
+          <a href="login.html" class="btn btn-glass">Login</a>
+          <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <section id="viewContainer"></section>
+    </main>
+  </div>
+
+  <!-- Fixed Bottom Music Player -->
+  <footer class="player-bar">
+    <div class="player-track">
+      <img id="playerCover" src="images/telugu-vibes.svg" alt="Album Cover" />
+      <div class="player-track-info">
+        <h4 id="playerTitle">Neon Devara</h4>
+        <p id="playerArtist">Anirudh &amp; DSP</p>
+      </div>
+      <button class="icon-btn" id="playerFavBtn" title="Toggle Favorite">♡</button>
+    </div>
+
+    <div class="player-controls-wrap">
+      <div class="player-buttons">
+        <button class="ctrl-btn" id="shuffleBtn" title="Shuffle">🔀</button>
+        <button class="ctrl-btn" id="prevBtn" title="Previous">⏮</button>
+        <button class="ctrl-play" id="playPauseBtn" title="Play / Pause">▶</button>
+        <button class="ctrl-btn" id="nextBtn" title="Next">⏭</button>
+        <button class="ctrl-btn" id="repeatBtn" title="Repeat">🔁</button>
+      </div>
+      <div class="progress-row">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="progressBar" min="0" max="100" value="0" />
+        <span id="totalDuration">0:00</span>
+      </div>
+    </div>
+
+    <div class="volume-wrap">
+      <button class="ctrl-btn" id="muteBtn" title="Mute / Unmute">🔊</button>
+      <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.8" />
+    </div>
+  </footer>
+
+  <!-- Add to Playlist Modal -->
+  <div class="modal-backdrop" id="playlistModal">
+    <div class="modal-card">
+      <div class="section-header">
+        <h2>Add to Playlist</h2>
+        <button class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalPlaylistList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="modalNewPlaylistInput" placeholder="New playlist name..." style="flex:1;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:#fff;" />
+        <button class="btn btn-primary" id="modalCreatePlaylistBtn">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioElement"></audio>
+  <script src="js/player.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
