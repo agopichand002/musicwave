@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <meta name="google-site-verification" content="g3WHDOUTONJ8j-gdZSG0ZsQrZKCJkakGvmq0haIIl20" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
   <title>MusicWave — Feel Every Beat</title>
   <link rel="stylesheet" href="/static/css/style.css" />
 </head>
+
 <body>
   <div class="toast-container" id="toastContainer"></div>
 
@@ -104,7 +107,8 @@
       </div>
       <div id="modalPlaylistList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
       <div style="display:flex;gap:8px;">
-        <input type="text" id="modalNewPlaylistInput" placeholder="New playlist name..." style="flex:1;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:#fff;" />
+        <input type="text" id="modalNewPlaylistInput" placeholder="New playlist name..."
+          style="flex:1;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:#fff;" />
         <button class="btn btn-primary" id="modalCreatePlaylistBtn">Create</button>
       </div>
     </div>
@@ -114,4 +118,5 @@
   <script src="/static/js/player.js"></script>
   <script src="/static/js/script.js"></script>
 </body>
+
 </html>
